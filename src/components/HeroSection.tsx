@@ -1,46 +1,133 @@
-import { motion, useMotionValue, useTransform } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, Terminal } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
-const codeLines = [
-  ">>> import neural_network as nn",
-  ">>> model = nn.Transformer(layers=12)",
-  ">>> model.train(dataset='universe')",
-  ">>> accuracy = model.evaluate()",
-  ">>> print(f'Accuracy: {accuracy:.2f}%')",
-  "Accuracy: 97.42%",
-  ">>> model.deploy(target='production')",
-  "✓ Modelo desplegado exitosamente 🚀",
+type CodeLine = {
+  prompt: string;
+  content: string;
+  tone: "command" | "output" | "success";
+};
+
+const codeLines: CodeLine[] = [
+  { prompt: ">>> ", content: "import neural_network as nn", tone: "command" },
+  { prompt: ">>> ", content: "model = nn.Transformer(layers=12)", tone: "command" },
+  { prompt: ">>> ", content: "model.train(dataset='universe')", tone: "command" },
+  { prompt: ">>> ", content: "accuracy = model.evaluate()", tone: "command" },
+  { prompt: ">>> ", content: "print(f'Accuracy: {accuracy:.2f}%')", tone: "command" },
+  { prompt: "", content: "Accuracy: 97.42%", tone: "output" },
+  { prompt: ">>> ", content: "model.deploy(target='production')", tone: "command" },
+  { prompt: "", content: "✓ Modelo desplegado exitosamente 🚀", tone: "success" },
 ];
 
+// Animation tuning — adjust here to change the feel of the terminal.
+const TYPING_SPEED_MS = { min: 28, max: 70 };
+const PUNCTUATION_PAUSE_MS = 180;
+const LINE_PAUSE_MS = 450;
+const INITIAL_DELAY_MS = 700;
+const PUNCTUATION = /[.,;:!?)\]}'"]/;
+
+const toneClass: Record<CodeLine["tone"], string> = {
+  command: "text-muted-foreground",
+  output: "text-foreground",
+  success: "text-primary",
+};
+
+const TerminalCursor = ({ blinking }: { blinking: boolean }) => {
+  if (!blinking) {
+    return (
+      <span
+        aria-hidden
+        className="ml-0.5 inline-block h-4 w-2 translate-y-0.5 bg-primary align-middle"
+      />
+    );
+  }
+  return (
+    <motion.span
+      aria-hidden
+      className="ml-0.5 inline-block h-4 w-2 translate-y-0.5 bg-primary align-middle"
+      // Stepped opacity gives a sharp on/off blink like a real terminal,
+      // instead of the default smooth fade.
+      animate={{ opacity: [1, 1, 0, 0] }}
+      transition={{
+        duration: 1,
+        times: [0, 0.5, 0.5, 1],
+        repeat: Infinity,
+        ease: "linear",
+      }}
+    />
+  );
+};
+
 const HeroSection = () => {
-  const [displayedLines, setDisplayedLines] = useState<string[]>([]);
-  const [currentLine, setCurrentLine] = useState(0);
+  const prefersReducedMotion = useReducedMotion();
+
+  const fullLines = useMemo(
+    () => codeLines.map((line) => line.prompt + line.content),
+    [],
+  );
+
+  const [displayedLines, setDisplayedLines] = useState<string[]>(() =>
+    prefersReducedMotion ? fullLines : [],
+  );
+  const [currentLine, setCurrentLine] = useState(
+    prefersReducedMotion ? codeLines.length : 0,
+  );
   const [currentChar, setCurrentChar] = useState(0);
+  const [hasStarted, setHasStarted] = useState(false);
+
+  // Small delay before the first character so the terminal card finishes
+  // sliding in before anything starts typing.
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+    const timeout = setTimeout(() => setHasStarted(true), INITIAL_DELAY_MS);
+    return () => clearTimeout(timeout);
+  }, [prefersReducedMotion]);
 
   useEffect(() => {
+    if (prefersReducedMotion || !hasStarted) return;
     if (currentLine >= codeLines.length) return;
 
-    const line = codeLines[currentLine];
+    const { prompt } = codeLines[currentLine];
+    const line = fullLines[currentLine];
+    const isPromptPhase = currentChar < prompt.length;
+
     if (currentChar < line.length) {
+      // Prompts (">>> ") appear instantly — a REPL user doesn't "type" the
+      // prompt itself, only the command that follows.
+      const nextChar = isPromptPhase ? prompt.length : currentChar + 1;
+      const prevChar = line[currentChar - 1] ?? "";
+      const delay = isPromptPhase
+        ? 0
+        : TYPING_SPEED_MS.min +
+          Math.random() * (TYPING_SPEED_MS.max - TYPING_SPEED_MS.min) +
+          (PUNCTUATION.test(prevChar) ? PUNCTUATION_PAUSE_MS : 0);
+
       const timeout = setTimeout(() => {
         setDisplayedLines((prev) => {
           const updated = [...prev];
-          updated[currentLine] = line.slice(0, currentChar + 1);
+          updated[currentLine] = line.slice(0, nextChar);
           return updated;
         });
-        setCurrentChar(currentChar + 1);
-      }, 25 + Math.random() * 30);
-      return () => clearTimeout(timeout);
-    } else {
-      const timeout = setTimeout(() => {
-        setCurrentLine(currentLine + 1);
-        setCurrentChar(0);
-        setDisplayedLines((prev) => [...prev, ""]);
-      }, 400);
+        setCurrentChar(nextChar);
+      }, delay);
       return () => clearTimeout(timeout);
     }
-  }, [currentLine, currentChar]);
+
+    // Line finished — pause briefly before starting the next one.
+    const timeout = setTimeout(() => {
+      setCurrentLine((l) => l + 1);
+      setCurrentChar(0);
+    }, LINE_PAUSE_MS);
+    return () => clearTimeout(timeout);
+  }, [currentLine, currentChar, hasStarted, prefersReducedMotion, fullLines]);
+
+  const isFinished = currentLine >= codeLines.length;
+  // Blink the cursor while idle (before typing starts, between lines, and
+  // after everything is done). Keep it solid while actively typing so it
+  // feels responsive, like a real terminal.
+  const activeLineLength = fullLines[currentLine]?.length ?? 0;
+  const isIdle =
+    !hasStarted || isFinished || currentChar >= activeLineLength;
 
   return (
     <section
@@ -153,27 +240,31 @@ const HeroSection = () => {
               </span>
             </div>
             {/* Terminal body */}
-            <div className="p-5 font-mono text-sm leading-relaxed">
+            <div
+              className="p-5 font-mono text-sm leading-relaxed"
+              aria-live="polite"
+              aria-label="Demostración de una sesión de Python"
+            >
+              {/* If nothing has been typed yet, reserve the first line with a
+                  blinking cursor so the terminal doesn't collapse to 0 height. */}
+              {displayedLines.length === 0 && !isFinished && (
+                <div className="text-muted-foreground">
+                  {">>> "}
+                  <TerminalCursor blinking />
+                </div>
+              )}
               {displayedLines.map((line, i) => (
-                <div key={i} className={`${line.startsWith(">>>") ? "text-muted-foreground" : line.startsWith("✓") ? "text-primary" : "text-foreground"}`}>
-                  {line}
-                  {i === currentLine && currentLine < codeLines.length && (
-                    <motion.span
-                      animate={{ opacity: [1, 0] }}
-                      transition={{ repeat: Infinity, duration: 0.6 }}
-                      className="inline-block h-4 w-2 translate-y-0.5 bg-primary"
-                    />
+                <div key={i} className={toneClass[codeLines[i].tone]}>
+                  {line || "\u00A0"}
+                  {i === currentLine && !isFinished && (
+                    <TerminalCursor blinking={isIdle} />
                   )}
                 </div>
               ))}
-              {currentLine >= codeLines.length && (
+              {isFinished && (
                 <div className="text-muted-foreground">
                   {">>> "}
-                  <motion.span
-                    animate={{ opacity: [1, 0] }}
-                    transition={{ repeat: Infinity, duration: 0.6 }}
-                    className="inline-block h-4 w-2 translate-y-0.5 bg-primary"
-                  />
+                  <TerminalCursor blinking />
                 </div>
               )}
             </div>
