@@ -3,39 +3,62 @@ import { ExternalLink, Github, Star } from "lucide-react";
 
 const projects = [
   {
-    title: "NeuroVision",
-    desc: "Red neuronal convolucional entrenada con TensorFlow que clasifica imágenes médicas en 10 categorías con un 94.7% de precisión. Incluye data augmentation y transfer learning desde ResNet50.",
-    tags: ["Python", "TensorFlow", "CNN", "OpenCV"],
+    title: "Zalando Triage",
+    desc: "Agente de triaje inteligente que automatiza la clasificación de incidencias de e-commerce. Usa Gemini AI para entender el contexto del ticket y Firebase para persistir y derivar al equipo correcto.",
+    tags: ["TypeScript", "Gemini AI", "Firebase", "Agents"],
+    repo: "https://github.com/alvaroalof/Zalando-Triage",
+    demo: null,
     featured: true,
-    emoji: "🧠",
+    emoji: "🛍️",
   },
   {
-    title: "ChatIQ",
-    desc: "Asistente virtual basado en fine-tuning de GPT con RAG (Retrieval-Augmented Generation) para responder preguntas sobre documentación técnica de forma precisa.",
-    tags: ["Python", "LangChain", "Transformers", "FAISS"],
+    title: "Portfolio v2",
+    desc: "Mi portfolio personal con integración dinámica a la API de GitHub: estrellas, forks y lenguajes en tiempo real. Diseño minimalista, animaciones con motion/react y CV integrado.",
+    tags: ["React", "TypeScript", "Tailwind", "GitHub API"],
+    repo: "https://github.com/alvaroalof/Portfolio",
+    demo: "https://portfolio-mocha-nine-k1hz92zvba.vercel.app",
     featured: true,
-    emoji: "💬",
+    emoji: "💼",
   },
   {
-    title: "DataPulse",
-    desc: "Dashboard interactivo para visualizar datasets de hasta 1M de registros con filtros dinámicos, detección de anomalías en tiempo real y exportación automatizada.",
-    tags: ["React", "TypeScript", "D3.js", "WebSockets"],
+    title: "Ikea Automation",
+    desc: "Automatización end-to-end de procesos internos tipo Ikea: scraping, parsing de catálogos y generación de tareas accionables.",
+    tags: ["TypeScript", "Automation", "Node"],
+    repo: "https://github.com/alvaroalof/Ikea-Automation",
+    featured: false,
+    emoji: "📦",
+  },
+  {
+    title: "Seur Automation",
+    desc: "Bot que automatiza el seguimiento y gestión de envíos de Seur: reduce tareas repetitivas del equipo de logística.",
+    tags: ["TypeScript", "RPA", "Logistics"],
+    repo: "https://github.com/alvaroalof/Seur-Atomation",
+    featured: false,
+    emoji: "🚚",
+  },
+  {
+    title: "Make Automation",
+    desc: "Conjunto de escenarios y conectores TypeScript para Make.com — automatizando flujos entre apps SaaS sin fricción.",
+    tags: ["TypeScript", "Make.com", "iPaaS"],
+    repo: "https://github.com/alvaroalof/Make-Automation",
+    featured: false,
+    emoji: "⚡",
+  },
+  {
+    title: "Middleware IA",
+    desc: "Capa middleware en Python para orquestar llamadas a múltiples modelos de IA con caché, fallback y logging estructurado.",
+    tags: ["Python", "LLMs", "Middleware"],
+    repo: "https://github.com/alvaroalof/Middleware-IA",
+    featured: false,
+    emoji: "🧩",
+  },
+  {
+    title: "DataSync Gestoría",
+    desc: "Herramienta de sincronización de datos para gestorías: unifica información dispersa en hojas de cálculo y la presenta de forma usable.",
+    tags: ["HTML", "JavaScript", "Data"],
+    repo: "https://github.com/alvaroalof/DataSync-Gestor-a",
     featured: false,
     emoji: "📊",
-  },
-  {
-    title: "PriceOracle",
-    desc: "Modelo ensemble (XGBoost + LightGBM + Neural Net) para predecir precios inmobiliarios con feature engineering avanzado. RMSE 15% menor que modelos baseline.",
-    tags: ["Python", "Scikit-Learn", "XGBoost", "Pandas"],
-    featured: false,
-    emoji: "🏠",
-  },
-  {
-    title: "SentimentStream",
-    desc: "Pipeline de NLP en tiempo real que analiza sentimiento en redes sociales usando BERT fine-tuned. Procesa +10K tweets/minuto con visualización en vivo.",
-    tags: ["Python", "BERT", "Kafka", "Streamlit"],
-    featured: false,
-    emoji: "🔍",
   },
 ];
 
@@ -58,12 +81,16 @@ const ProjectsSection = () => {
               Lo que he construido
             </h3>
           </div>
-          <p className="hidden text-sm text-muted-foreground md:block">
-            {projects.length} proyectos · código abierto
-          </p>
+          <a
+            href="https://github.com/alvaroalof"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-primary md:flex"
+          >
+            <Github size={14} /> Ver todo en GitHub →
+          </a>
         </motion.div>
 
-        {/* Featured projects - larger */}
         <div className="mb-6 grid gap-6 md:grid-cols-2">
           {projects.filter(p => p.featured).map((p, i) => (
             <motion.article
@@ -88,31 +115,38 @@ const ProjectsSection = () => {
                 ))}
               </div>
               <div className="flex gap-3">
-                <a href="#" className="flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-primary">
+                <a href={p.repo} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-primary">
                   <Github size={16} /> Código
                 </a>
-                <a href="#" className="flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-primary">
-                  <ExternalLink size={16} /> Demo
-                </a>
+                {p.demo && (
+                  <a href={p.demo} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-primary">
+                    <ExternalLink size={16} /> Demo
+                  </a>
+                )}
               </div>
             </motion.article>
           ))}
         </div>
 
-        {/* Other projects - compact grid */}
         <div className="grid gap-4 md:grid-cols-3">
           {projects.filter(p => !p.featured).map((p, i) => (
-            <motion.article
+            <motion.a
               key={p.title}
+              href={p.repo}
+              target="_blank"
+              rel="noopener noreferrer"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.3 + i * 0.1 }}
-              className="group rounded-xl border border-border bg-card p-5 transition-all hover:border-primary/40"
+              className="group block rounded-xl border border-border bg-card p-5 transition-all hover:border-primary/40"
             >
-              <div className="mb-3 flex items-center gap-3">
-                <span className="text-2xl">{p.emoji}</span>
-                <h4 className="font-semibold text-foreground">{p.title}</h4>
+              <div className="mb-3 flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <span className="text-2xl">{p.emoji}</span>
+                  <h4 className="font-semibold text-foreground">{p.title}</h4>
+                </div>
+                <Github size={14} className="text-muted-foreground transition-colors group-hover:text-primary" />
               </div>
               <p className="mb-4 text-xs leading-relaxed text-muted-foreground">{p.desc}</p>
               <div className="flex flex-wrap gap-1.5">
@@ -122,7 +156,7 @@ const ProjectsSection = () => {
                   </span>
                 ))}
               </div>
-            </motion.article>
+            </motion.a>
           ))}
         </div>
       </div>

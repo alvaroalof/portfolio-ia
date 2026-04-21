@@ -22,7 +22,7 @@ const Navbar = () => {
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <a href="#inicio" className="font-mono text-lg font-semibold text-primary">
-          &lt;portfolio /&gt;
+          alvaro<span className="text-foreground">.dev</span>
         </a>
 
         {/* Desktop */}

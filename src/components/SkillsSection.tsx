@@ -4,43 +4,42 @@ const skillCategories = [
   {
     title: "Lenguajes",
     skills: [
-      { name: "Python", level: 90, icon: "🐍" },
-      { name: "TypeScript", level: 65, icon: "📘" },
-      { name: "SQL", level: 60, icon: "🗄️" },
-      { name: "R", level: 40, icon: "📊" },
+      { name: "TypeScript", level: 88, icon: "📘" },
+      { name: "Python", level: 82, icon: "🐍" },
+      { name: "JavaScript", level: 85, icon: "🟨" },
+      { name: "HTML / CSS", level: 80, icon: "🎨" },
     ],
   },
   {
-    title: "IA & ML",
+    title: "IA & Agentes",
     skills: [
-      { name: "TensorFlow", level: 75, icon: "🔶" },
-      { name: "PyTorch", level: 70, icon: "🔥" },
-      { name: "Scikit-Learn", level: 80, icon: "⚙️" },
-      { name: "Hugging Face", level: 65, icon: "🤗" },
+      { name: "Gemini AI", level: 80, icon: "✨" },
+      { name: "OpenAI / LLMs", level: 75, icon: "🤖" },
+      { name: "Prompt Engineering", level: 80, icon: "🧠" },
+      { name: "Agentes & RAG", level: 70, icon: "🕸️" },
     ],
   },
   {
-    title: "Herramientas",
+    title: "Stack & Tools",
     skills: [
-      { name: "Docker", level: 55, icon: "🐳" },
-      { name: "Git", level: 75, icon: "🌿" },
-      { name: "Linux", level: 60, icon: "🐧" },
-      { name: "Jupyter", level: 85, icon: "📓" },
+      { name: "React + Vite", level: 85, icon: "⚛️" },
+      { name: "Tailwind CSS", level: 88, icon: "💨" },
+      { name: "Firebase", level: 75, icon: "🔥" },
+      { name: "Make.com / iPaaS", level: 78, icon: "⚡" },
     ],
   },
 ];
 
 const certifications = [
-  "Deep Learning Specialization — Coursera",
-  "TensorFlow Developer Certificate",
-  "AWS Machine Learning — Specialty",
-  "Python for Data Science — IBM",
+  "Estudios en Inteligencia Artificial — en curso",
+  "Desarrollo Full-Stack con React + TypeScript",
+  "Integración de LLMs con Gemini AI",
+  "Automatización de procesos con Make.com",
 ];
 
 const SkillsSection = () => {
   return (
     <section id="habilidades" className="relative px-6 py-28">
-      {/* Subtle bg accent */}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-primary/[0.02] to-transparent" />
 
       <div className="relative mx-auto max-w-6xl">
@@ -96,7 +95,6 @@ const SkillsSection = () => {
           ))}
         </div>
 
-        {/* Certifications */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -105,7 +103,7 @@ const SkillsSection = () => {
           className="mt-12 rounded-xl border border-border bg-card p-6"
         >
           <h4 className="mb-4 font-mono text-xs font-semibold tracking-widest text-primary uppercase">
-            Certificaciones & Cursos
+            Formación & Aprendizaje
           </h4>
           <div className="grid gap-3 sm:grid-cols-2">
             {certifications.map((cert, i) => (

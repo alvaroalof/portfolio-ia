@@ -6,22 +6,22 @@ const Footer = () => (
       <div className="flex items-center gap-2">
         <span className="font-mono text-sm font-semibold text-primary">&lt;/&gt;</span>
         <span className="text-sm text-muted-foreground">
-          Diseñado y desarrollado con <span className="text-primary">♥</span> y mucho café
+          Diseñado y desarrollado por <span className="text-primary">Álvaro Alonso</span> con ♥ y mucho café
         </span>
       </div>
       <div className="flex items-center gap-4">
-        <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="text-muted-foreground transition-colors hover:text-primary">
+        <a href="https://github.com/alvaroalof" target="_blank" rel="noopener noreferrer" className="text-muted-foreground transition-colors hover:text-primary">
           <Github size={18} />
         </a>
-        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="text-muted-foreground transition-colors hover:text-primary">
+        <a href="https://www.linkedin.com/in/álvaro-alonso-fernández-4a304a283/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground transition-colors hover:text-primary">
           <Linkedin size={18} />
         </a>
-        <a href="mailto:tuemail@ejemplo.com" className="text-muted-foreground transition-colors hover:text-primary">
+        <a href="mailto:alvaroaf221@gmail.com" className="text-muted-foreground transition-colors hover:text-primary">
           <Mail size={18} />
         </a>
       </div>
       <p className="font-mono text-xs text-muted-foreground">
-        © {new Date().getFullYear()} — v1.0.0
+        © {new Date().getFullYear()} — Álvaro Alonso
       </p>
     </div>
   </footer>
