@@ -1,6 +1,10 @@
 import { motion } from "framer-motion";
-import { Github, Linkedin, Mail, MapPin, Send, Twitter } from "lucide-react";
+import { Github, Linkedin, Mail, MapPin, Send } from "lucide-react";
 import { useState } from "react";
+
+const EMAIL = "alvaroaf221@gmail.com";
+const GITHUB_URL = "https://github.com/alvaroalof";
+const LINKEDIN_URL = "https://www.linkedin.com/in/álvaro-alonso-fernández-4a304a283/";
 
 const ContactSection = () => {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
@@ -8,7 +12,7 @@ const ContactSection = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const mailto = `mailto:tuemail@ejemplo.com?subject=Contacto de ${form.name}&body=${encodeURIComponent(form.message)}`;
+    const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(`Contacto de ${form.name}`)}&body=${encodeURIComponent(`${form.message}\n\n— ${form.name} (${form.email})`)}`;
     window.open(mailto);
     setSent(true);
     setTimeout(() => setSent(false), 3000);
@@ -34,12 +38,11 @@ const ContactSection = () => {
           </h3>
           <p className="mx-auto max-w-md text-muted-foreground">
             Siempre abierto a nuevas oportunidades, proyectos interesantes
-            y conversaciones sobre IA.
+            y conversaciones sobre IA y automatización.
           </p>
         </motion.div>
 
         <div className="grid gap-12 md:grid-cols-5">
-          {/* Form - 3 cols */}
           <motion.form
             onSubmit={handleSubmit}
             initial={{ opacity: 0, x: -20 }}
@@ -82,7 +85,6 @@ const ContactSection = () => {
             </button>
           </motion.form>
 
-          {/* Info - 2 cols */}
           <motion.div
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -95,23 +97,23 @@ const ContactSection = () => {
                 Conecta conmigo
               </h4>
               <div className="space-y-4">
-                <a href="mailto:tuemail@ejemplo.com" className="flex items-center gap-3 text-sm text-muted-foreground transition-colors hover:text-primary">
+                <a href={`mailto:${EMAIL}`} className="flex items-center gap-3 text-sm text-muted-foreground transition-colors hover:text-primary">
                   <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10">
                     <Mail size={16} className="text-primary" />
                   </div>
-                  tuemail@ejemplo.com
+                  {EMAIL}
                 </a>
-                <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-muted-foreground transition-colors hover:text-primary">
+                <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-muted-foreground transition-colors hover:text-primary">
                   <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10">
                     <Github size={16} className="text-primary" />
                   </div>
-                  github.com/tu-usuario
+                  github.com/alvaroalof
                 </a>
-                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-muted-foreground transition-colors hover:text-primary">
+                <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-muted-foreground transition-colors hover:text-primary">
                   <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10">
                     <Linkedin size={16} className="text-primary" />
                   </div>
-                  linkedin.com/in/tu-perfil
+                  Álvaro Alonso Fernández
                 </a>
                 <div className="flex items-center gap-3 text-sm text-muted-foreground">
                   <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10">

@@ -2,10 +2,10 @@ import { motion } from "framer-motion";
 import { Brain, Code, Lightbulb, Zap } from "lucide-react";
 
 const highlights = [
-  { icon: Brain, title: "Deep Learning", desc: "Redes neuronales profundas, CNNs, RNNs y arquitecturas transformer para resolver problemas complejos.", accent: "from-primary to-[hsl(200,80%,60%)]" },
-  { icon: Code, title: "MLOps & Dev", desc: "Pipelines de datos, APIs de modelos y despliegue en producción con Docker y cloud.", accent: "from-[hsl(280,70%,60%)] to-primary" },
-  { icon: Lightbulb, title: "Investigación", desc: "Papers, experimentación con nuevas arquitecturas y contribución a proyectos open source.", accent: "from-[hsl(45,80%,55%)] to-[hsl(20,80%,55%)]" },
-  { icon: Zap, title: "Automatización", desc: "Scripts inteligentes y bots que automatizan tareas repetitivas y mejoran la productividad.", accent: "from-[hsl(140,60%,50%)] to-primary" },
+  { icon: Zap, title: "Agentes IA", desc: "Agentes autónomos con LLMs (Gemini, GPT) que clasifican, deciden y derivan tareas en producción.", accent: "from-[hsl(140,60%,50%)] to-primary" },
+  { icon: Code, title: "Automatización", desc: "Bots y workflows en TypeScript que conectan SaaS (Make, Firebase) y eliminan trabajo repetitivo.", accent: "from-[hsl(280,70%,60%)] to-primary" },
+  { icon: Brain, title: "Integración LLMs", desc: "Middleware en Python para orquestar múltiples modelos con caché, fallback y observabilidad.", accent: "from-primary to-[hsl(200,80%,60%)]" },
+  { icon: Lightbulb, title: "Producto end-to-end", desc: "Del prototipo al deploy en Vercel/Firebase. Frontend en React + TypeScript con foco en UX.", accent: "from-[hsl(45,80%,55%)] to-[hsl(20,80%,55%)]" },
 ];
 
 const AboutSection = () => {
@@ -25,26 +25,28 @@ const AboutSection = () => {
               Sobre Mí
             </h2>
             <h3 className="mb-6 text-3xl font-bold text-foreground md:text-4xl">
-              Más que un
+              Construyo IA
               <br />
-              <span className="text-primary">estudiante</span>
+              <span className="text-primary">que envía</span>
             </h3>
             <p className="mb-6 text-muted-foreground leading-relaxed">
-              Llevo más de 3 años sumergido en el mundo de la inteligencia artificial.
-              Lo que empezó como curiosidad se convirtió en una pasión que me impulsa
-              a construir, experimentar y romper cosas todos los días.
+              Soy <span className="text-foreground font-medium">Álvaro Alonso Fernández</span>,
+              estudiante de Inteligencia Artificial centrado en construir agentes y
+              automatizaciones que resuelvan problemas reales — no demos bonitas.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              Creo firmemente que la IA no es solo tecnología — es una herramienta
-              para resolver los problemas más importantes de nuestra generación.
+              Trabajo principalmente con <span className="text-primary">TypeScript</span> y{" "}
+              <span className="text-primary">Python</span>, integrando LLMs con
+              herramientas como Gemini, Firebase y Make para entregar productos
+              end-to-end.
             </p>
 
             {/* Mini timeline */}
             <div className="mt-8 space-y-4 border-l-2 border-primary/20 pl-6">
               {[
-                { year: "2024", text: "Especialización en NLP y Transformers" },
-                { year: "2023", text: "Primeros modelos de producción" },
-                { year: "2022", text: "Inicio en Machine Learning" },
+                { year: "2026", text: "Agentes IA en producción (Zalando Triage, Middleware-IA)" },
+                { year: "2025", text: "Automatizaciones para e-commerce y logística" },
+                { year: "2024", text: "Inmersión en LLMs y desarrollo full-stack con TS" },
               ].map((item, i) => (
                 <motion.div
                   key={item.year}

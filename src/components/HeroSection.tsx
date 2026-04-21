@@ -1,16 +1,15 @@
-import { motion, useMotionValue, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowDown, Terminal } from "lucide-react";
 import { useEffect, useState } from "react";
 
 const codeLines = [
-  ">>> import neural_network as nn",
-  ">>> model = nn.Transformer(layers=12)",
-  ">>> model.train(dataset='universe')",
-  ">>> accuracy = model.evaluate()",
-  ">>> print(f'Accuracy: {accuracy:.2f}%')",
-  "Accuracy: 97.42%",
-  ">>> model.deploy(target='production')",
-  "✓ Modelo desplegado exitosamente 🚀",
+  ">>> from agents import TriageAgent",
+  ">>> agent = TriageAgent(model='gemini-2.0')",
+  ">>> ticket = load_incident('zalando_#4421')",
+  ">>> result = agent.classify(ticket)",
+  "→ category: 'devolución' · confidence: 0.96",
+  ">>> agent.route_to(result.team)",
+  "✓ Incidencia derivada en 1.2s 🚀",
 ];
 
 const HeroSection = () => {
@@ -47,15 +46,11 @@ const HeroSection = () => {
       id="inicio"
       className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 pt-20"
     >
-      {/* Animated grid background */}
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(hsl(var(--primary)/0.03)_1px,transparent_1px),linear-gradient(90deg,hsl(var(--primary)/0.03)_1px,transparent_1px)] bg-[size:60px_60px]" />
-      
-      {/* Multiple glow orbs */}
       <div className="pointer-events-none absolute top-1/4 left-1/4 h-[400px] w-[400px] rounded-full bg-primary/8 blur-[150px]" />
       <div className="pointer-events-none absolute bottom-1/4 right-1/4 h-[300px] w-[300px] rounded-full bg-accent/5 blur-[120px]" />
 
       <div className="relative z-10 grid w-full max-w-6xl gap-12 md:grid-cols-2 md:items-center">
-        {/* Left: Text */}
         <motion.div
           initial={{ opacity: 0, x: -40 }}
           animate={{ opacity: 1, x: 0 }}
@@ -71,10 +66,13 @@ const HeroSection = () => {
             <span className="font-mono text-xs text-primary">Disponible para proyectos</span>
           </motion.div>
 
+          <p className="mb-3 font-mono text-sm text-muted-foreground">
+            Hola, soy <span className="text-primary">Álvaro Alonso</span> 👋
+          </p>
           <h1 className="mb-6 text-4xl font-bold leading-tight tracking-tight text-foreground md:text-6xl lg:text-7xl">
-            Transformo{" "}
+            Construyo{" "}
             <span className="relative">
-              <span className="text-primary">datos</span>
+              <span className="text-primary">agentes</span>
               <motion.span
                 className="absolute -bottom-1 left-0 h-0.5 bg-primary"
                 initial={{ width: 0 }}
@@ -83,14 +81,14 @@ const HeroSection = () => {
               />
             </span>
             <br />
-            en{" "}
+            que{" "}
             <span className="bg-gradient-to-r from-primary to-[hsl(200,80%,60%)] bg-clip-text text-transparent">
-              inteligencia
+              automatizan
             </span>
           </h1>
           <p className="mb-8 max-w-md text-lg leading-relaxed text-muted-foreground">
-            Estudiante de IA construyendo el futuro, un modelo a la vez.
-            Especializado en deep learning, NLP y visión por computador.
+            Estudiante de Inteligencia Artificial enfocado en automatización
+            con LLMs, agentes inteligentes y workflows que ahorran horas a equipos reales.
           </p>
 
           <div className="flex flex-wrap items-center gap-4">
@@ -115,12 +113,11 @@ const HeroSection = () => {
             </a>
           </div>
 
-          {/* Quick stats */}
           <div className="mt-10 flex gap-8 border-t border-border pt-6">
             {[
-              { value: "15+", label: "Proyectos" },
-              { value: "3+", label: "Años aprendiendo" },
-              { value: "5", label: "Tecnologías IA" },
+              { value: "8", label: "Repos públicos" },
+              { value: "5+", label: "Agentes IA" },
+              { value: "TS · Py", label: "Stack principal" },
             ].map((stat, i) => (
               <motion.div
                 key={stat.label}
@@ -135,7 +132,6 @@ const HeroSection = () => {
           </div>
         </motion.div>
 
-        {/* Right: Terminal */}
         <motion.div
           initial={{ opacity: 0, x: 40 }}
           animate={{ opacity: 1, x: 0 }}
@@ -143,16 +139,14 @@ const HeroSection = () => {
           className="hidden md:block"
         >
           <div className="overflow-hidden rounded-xl border border-border bg-card shadow-2xl shadow-primary/5">
-            {/* Terminal header */}
             <div className="flex items-center gap-2 border-b border-border bg-secondary px-4 py-3">
               <div className="h-3 w-3 rounded-full bg-destructive/60" />
               <div className="h-3 w-3 rounded-full bg-[hsl(45,80%,50%)]/60" />
               <div className="h-3 w-3 rounded-full bg-[hsl(140,60%,50%)]/60" />
               <span className="ml-2 flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
-                <Terminal size={12} /> neural_lab.py
+                <Terminal size={12} /> triage_agent.py
               </span>
             </div>
-            {/* Terminal body */}
             <div className="p-5 font-mono text-sm leading-relaxed">
               {displayedLines.map((line, i) => (
                 <div key={i} className={`${line.startsWith(">>>") ? "text-muted-foreground" : line.startsWith("✓") ? "text-primary" : "text-foreground"}`}>
